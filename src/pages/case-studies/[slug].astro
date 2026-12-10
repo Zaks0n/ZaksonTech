@@ -3,33 +3,67 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import GuessNote from '../../components/GuessNote.astro';
+import Icon from '../../components/Icon.astro';
+import CaseStudyCard from '../../components/CaseStudyCard.astro';
 import { caseStudies } from '../../data/caseStudies';
+import { services } from '../../data/services';
 
 export function getStaticPaths() {
   return caseStudies.map((c) => ({ params: { slug: c.slug }, props: { c } }));
 }
 const { c } = Astro.props;
+const used = services.filter((s) => c.services.includes(s.slug));
+const others = caseStudies.filter((o) => o.slug !== c.slug);
 ---
 <BaseLayout title={c.title} description={c.summary}>
   <PageHeader eyebrow={`${c.industry} · ${c.client}`} title={c.title} intro={c.summary}>
     <GuessNote label="Fictional example: replace with real client work" />
   </PageHeader>
-  <article class="mx-auto grid max-w-4xl gap-10 px-4 sm:px-6">
-    <section>
-      <h2 class="text-xl font-bold">The challenge</h2>
-      <p class="mt-2 text-ink-600">{c.challenge}</p>
-    </section>
-    <section>
-      <h2 class="text-xl font-bold">What we did</h2>
-      <p class="mt-2 text-ink-600">{c.solution}</p>
-    </section>
-    <section class="rounded-xl bg-brand-50 p-6">
-      <h2 class="text-xl font-bold">Results</h2>
-      <ul class="mt-3 space-y-2">
-        {c.results.map((r) => <li class="flex gap-2"><span class="text-brand-600">✓</span>{r}</li>)}
-      </ul>
-    </section>
-    <a href="/case-studies" class="text-sm font-semibold text-brand-700 hover:underline">← All case studies</a>
-  </article>
-  <CtaBand heading="Facing something similar?" />
+
+  <section class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.5fr_1fr]">
+    <article class="space-y-10">
+      <div>
+        <h2 class="text-2xl font-bold text-ink-900">The challenge</h2>
+        <p class="mt-3 text-lg text-ink-600">{c.challenge}</p>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold text-ink-900">What we did</h2>
+        <p class="mt-3 text-lg text-ink-600">{c.solution}</p>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold text-ink-900">Services involved</h2>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {used.map((s) => (
+            <li><a href={`/services#${s.slug}`} class="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-200 px-4 text-sm font-semibold text-ink-800 hover:border-brand-500 hover:text-brand-700"><Icon name={s.icon} class="size-4" />{s.title}</a></li>
+          ))}
+        </ul>
+      </div>
+    </article>
+    <aside class="lg:sticky lg:top-28 lg:self-start">
+      <div class="overflow-hidden rounded-3xl bg-ink-900 text-white">
+        <div class="px-7 py-8">
+          <p class="text-5xl font-extrabold tracking-tight text-brand-500">{c.highlight.value}</p>
+          <p class="mt-2 text-slate-300">{c.highlight.label}</p>
+        </div>
+        <div class="border-t border-white/10 px-7 py-6">
+          <p class="text-sm font-semibold text-white">Results</p>
+          <ul class="mt-4 space-y-3 text-sm text-slate-200">
+            {c.results.map((r) => <li class="flex gap-2"><Icon name="check" class="mt-0.5 size-4 shrink-0 text-brand-500" />{r}</li>)}
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="text-2xl font-bold text-ink-900">More case studies</h2>
+      <a href="/case-studies" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline">All case studies <Icon name="arrow" class="size-4" /></a>
+    </div>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {others.map((o) => <CaseStudyCard c={o} />)}
+    </div>
+  </section>
+
+  <CtaBand heading="Facing something similar?" text="Tell us where things stand today. We'll suggest a practical first step on a free 30-minute call." />
 </BaseLayout>

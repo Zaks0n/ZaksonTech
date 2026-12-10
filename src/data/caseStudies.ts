@@ -1,4 +1,5 @@
 // GUESS: fictional example case studies. Replace with real, client-approved work before launch.
+// `services` lists slugs from services.ts; `highlight` is the headline result shown on cards.
 export const caseStudies = [
   {
     slug: 'retail-cloud-migration',
@@ -6,6 +7,8 @@ export const caseStudies = [
     industry: 'Retail',
     title: 'Moving 12 stores to the cloud in 8 weeks',
     summary: 'Replaced ageing on-site servers with Microsoft 365 and Azure, cutting IT costs.',
+    highlight: { value: '~30%', label: 'lower annual IT spend (illustrative)' },
+    services: ['cloud', 'managed-it'],
     challenge: 'Ageing on-premise servers, frequent outages and no off-site backups.',
     solution: 'Phased migration to Microsoft 365 and Azure with automated backups and device management.',
     results: ['~30% lower annual IT spend (illustrative)', 'Zero unplanned downtime since launch', 'Backups tested monthly'],
@@ -16,6 +19,8 @@ export const caseStudies = [
     industry: 'Healthcare',
     title: 'A security baseline for a growing clinic group',
     summary: 'Introduced MFA, device encryption and staff training across five locations.',
+    highlight: { value: '100%', label: 'of staff on multi-factor sign-in (illustrative)' },
+    services: ['cybersecurity', 'managed-it'],
     challenge: 'Shared passwords, unmanaged laptops and growing compliance pressure.',
     solution: 'Rolled out MFA, endpoint management, encryption and quarterly phishing training.',
     results: ['100% of staff on MFA', 'All devices encrypted and managed', 'Phishing click rate halved (illustrative)'],
@@ -26,6 +31,8 @@ export const caseStudies = [
     industry: 'Logistics',
     title: 'Automating order intake for a logistics startup',
     summary: 'Connected email, CRM and dispatch tools to remove hours of manual data entry.',
+    highlight: { value: '~15 hrs', label: 'of manual work saved each week (illustrative)' },
+    services: ['software', 'data'],
     challenge: 'Orders retyped by hand from email into three different systems.',
     solution: 'Built an integration layer and lightweight web app to route orders automatically.',
     results: ['~15 hours saved per week (illustrative)', 'Fewer data entry errors', 'Same-day dispatch for most orders'],

@@ -2,74 +2,150 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
 import GuessNote from '../components/GuessNote.astro';
+import Icon from '../components/Icon.astro';
+import SectionIntro from '../components/SectionIntro.astro';
+import HealthCheckCard from '../components/HealthCheckCard.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import CaseStudyCard from '../components/CaseStudyCard.astro';
+import Testimonial from '../components/Testimonial.astro';
+import Faq from '../components/Faq.astro';
 import { services } from '../data/services';
 import { caseStudies } from '../data/caseStudies';
+import { industries, pains, stats } from '../data/content';
 
-// GUESS: placeholder value proposition and stats.
-const reasons = [
-  { title: 'Plain-English advice', text: 'No jargon, no lock-in. We explain the options and let you decide.' },
-  { title: 'Senior people, small team', text: 'You work directly with experienced consultants, not a call centre.' },
-  { title: 'Fixed, transparent pricing', text: 'Clear scopes and quotes up front, so budgets stay predictable.' },
-];
+// GUESS: hero copy is placeholder until the positioning is confirmed.
+const reassurances = ['Free 30-minute call', 'No obligation', 'Plain-English advice'];
 ---
 <BaseLayout>
-  <section class="bg-gradient-to-br from-ink-900 via-ink-800 to-brand-700 text-white">
-    <div class="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
-      <GuessNote />
-      <h1 class="mt-6 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
-        Technology that works as hard as your business does.
-      </h1>
-      <p class="mt-6 max-w-2xl text-lg text-slate-200">
-        ZaksonTech is an IT consultancy helping small and mid-sized organisations plan, secure and run their
-        technology, from cloud and cybersecurity to custom software.
-      </p>
-      <div class="mt-10 flex flex-wrap gap-4">
-        <a href="/contact" class="rounded-md bg-brand-500 px-6 py-3 font-semibold text-ink-900 hover:bg-brand-100">Book a free consultation</a>
-        <a href="/services" class="rounded-md border border-white/40 px-6 py-3 font-semibold hover:bg-white/10">Explore services</a>
+  <section class="relative overflow-hidden bg-gradient-to-b from-brand-50/80 to-white">
+    <div class="mx-auto grid max-w-6xl items-center gap-14 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pb-24 lg:pt-20">
+      <div>
+        <p class="inline-flex rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-brand-700 ring-1 ring-brand-100">
+          IT consulting for small and mid-sized businesses
+        </p>
+        <h1 class="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight text-balance text-ink-900 sm:text-5xl lg:text-[3.4rem]">
+          Reliable, secure IT without building an IT department.
+        </h1>
+        <p class="mt-6 max-w-xl text-lg text-ink-600">
+          ZaksonTech plans, secures and runs your technology, from cloud and cybersecurity to day-to-day support,
+          so your team can focus on the work that grows the business.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/contact" class="rounded-full bg-brand-600 px-6 py-3.5 font-semibold text-white shadow-sm transition hover:bg-brand-700">Book a free IT health check</a>
+          <a href="/services" class="rounded-full bg-white px-6 py-3.5 font-semibold text-ink-900 ring-1 ring-slate-300 transition hover:bg-mist">See our services</a>
+        </div>
+        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-ink-600">
+          {reassurances.map((r) => (
+            <li class="flex items-center gap-2"><Icon name="check" class="size-4 text-brand-600" />{r}</li>
+          ))}
+        </ul>
+        <div class="mt-8"><GuessNote /></div>
       </div>
+      <HealthCheckCard />
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-4 pt-20 sm:px-6">
-    <h2 class="text-3xl font-bold tracking-tight">What we do</h2>
-    <p class="mt-2 text-ink-600">End-to-end IT services, delivered by one accountable partner.</p>
-    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  <section class="border-y border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 sm:px-6 md:flex-row md:items-center md:gap-10">
+      <p class="shrink-0 text-sm font-semibold text-ink-600">Built for teams in</p>
+      <ul class="flex flex-wrap gap-x-8 gap-y-2 font-bold text-ink-800">
+        {industries.map((i) => <li>{i}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6">
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.35fr]">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <SectionIntro
+          label="Sound familiar?"
+          title="Most growing businesses outgrow their IT before they notice."
+          intro="You don't need a big IT department. You need someone senior who owns the problem, explains it plainly and fixes it properly."
+        />
+        <a href="/contact" class="mt-6 inline-flex items-center gap-2 font-semibold text-brand-700 hover:underline">
+          Get a free IT health check <Icon name="arrow" class="size-4" />
+        </a>
+      </div>
+      <ul class="space-y-4">
+        {pains.map((p) => (
+          <li class="grid gap-4 rounded-3xl border border-slate-200 bg-white p-5 sm:grid-cols-2 sm:gap-6 sm:p-6">
+            <p class="flex gap-3 text-ink-600">
+              <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-rose-50 text-rose-600"><Icon name="x" class="size-3.5" /></span>
+              {p.pain}
+            </p>
+            <p class="flex gap-3 font-semibold text-ink-900">
+              <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700"><Icon name="check" class="size-3.5" /></span>
+              {p.fix}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6">
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <SectionIntro label="What we do" title="Everything your business needs from IT, from one accountable partner." />
+      <a href="/services" class="inline-flex shrink-0 items-center gap-2 font-semibold text-brand-700 hover:underline">
+        All services <Icon name="arrow" class="size-4" />
+      </a>
+    </div>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {services.map((s) => (
-        <a href={`/services#${s.slug}`} class="group rounded-xl border border-slate-200 p-6 transition hover:border-brand-500 hover:shadow-md">
-          <h3 class="text-lg font-semibold group-hover:text-brand-700">{s.title}</h3>
-          <p class="mt-2 text-sm text-ink-600">{s.summary}</p>
+        <a href={`/services#${s.slug}`} class="group flex flex-col rounded-3xl border border-slate-200 bg-white p-6 transition hover:border-brand-500 hover:shadow-lg motion-safe:hover:-translate-y-0.5">
+          <span class="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-700 transition group-hover:bg-brand-600 group-hover:text-white">
+            <Icon name={s.icon} />
+          </span>
+          <h3 class="mt-5 text-lg font-bold text-ink-900">{s.title}</h3>
+          <p class="mt-2 flex-1 text-sm text-ink-600">{s.summary}</p>
+          <p class="mt-5 text-sm font-semibold text-brand-700">{s.outcome}</p>
         </a>
       ))}
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6">
-    <h2 class="text-3xl font-bold tracking-tight">Why ZaksonTech</h2>
-    <div class="mt-10 grid gap-8 sm:grid-cols-3">
-      {reasons.map((r) => (
+  <section class="mt-24 bg-ink-900 text-white">
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+      {stats.map((s) => (
         <div>
-          <div class="h-1 w-10 rounded bg-brand-500"></div>
-          <h3 class="mt-4 text-lg font-semibold">{r.title}</h3>
-          <p class="mt-2 text-ink-600">{r.text}</p>
+          <p class="text-4xl font-extrabold tracking-tight text-brand-500">{s.value}</p>
+          <p class="mt-1 text-slate-300">{s.label}</p>
         </div>
       ))}
     </div>
   </section>
 
   <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6">
-    <div class="flex items-end justify-between gap-4">
-      <h2 class="text-3xl font-bold tracking-tight">Recent work</h2>
-      <a href="/case-studies" class="text-sm font-semibold text-brand-700 hover:underline">All case studies →</a>
+    <SectionIntro label="How it works" title="From first call to sorted, in four steps." />
+    <ProcessSteps class="mt-12" />
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6">
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <SectionIntro label="Results" title="What working together looks like." />
+      <a href="/case-studies" class="inline-flex shrink-0 items-center gap-2 font-semibold text-brand-700 hover:underline">
+        All case studies <Icon name="arrow" class="size-4" />
+      </a>
     </div>
     <div class="mt-4"><GuessNote label="Example projects: replace with real client work" /></div>
     <div class="mt-8 grid gap-6 md:grid-cols-3">
-      {caseStudies.map((c) => (
-        <a href={`/case-studies/${c.slug}`} class="rounded-xl bg-slate-50 p-6 hover:bg-brand-50">
-          <p class="text-xs font-semibold uppercase tracking-wider text-brand-700">{c.industry}</p>
-          <h3 class="mt-2 font-semibold">{c.title}</h3>
-          <p class="mt-2 text-sm text-ink-600">{c.summary}</p>
+      {caseStudies.map((c) => <CaseStudyCard c={c} />)}
+    </div>
+  </section>
+
+  <section class="px-4 pt-24 sm:px-6">
+    <Testimonial />
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6">
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.35fr]">
+      <div>
+        <SectionIntro label="Questions" title="Answers before you ask." intro="Can't see your question here? Ask it on a free call, or drop us an email." />
+        <a href="/contact" class="mt-6 inline-flex items-center gap-2 font-semibold text-brand-700 hover:underline">
+          Ask us anything <Icon name="arrow" class="size-4" />
         </a>
-      ))}
+      </div>
+      <Faq />
     </div>
   </section>
 

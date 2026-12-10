@@ -1,0 +1,52 @@
+---
+// Hero illustration: what a client receives after the free IT health check. Sample content only.
+import Icon from './Icon.astro';
+
+const rows = [
+  { label: 'Backups tested and restorable', state: 'ok', note: 'Done' },
+  { label: 'Multi-factor sign-in for all staff', state: 'ok', note: 'Done' },
+  { label: 'Laptops missing security updates', state: 'fix', note: 'This week' },
+  { label: 'Unused software licences', state: 'fix', note: 'Save money' },
+  { label: 'Move file server to the cloud', state: 'plan', note: 'Next quarter' },
+];
+---
+<div class="relative mx-auto w-full max-w-md lg:max-w-none">
+  <div aria-hidden="true" class="absolute -inset-2 translate-x-2 translate-y-2 rounded-[2rem] bg-ink-900 sm:-inset-4 sm:translate-x-4 sm:translate-y-4"></div>
+  <div class="relative rounded-3xl bg-white p-6 shadow-2xl ring-1 ring-slate-200 sm:p-8">
+    <div class="flex items-center justify-between gap-4">
+      <p class="font-bold text-ink-900">IT health check</p>
+      <span class="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-200">Sample report</span>
+    </div>
+    <div class="mt-6 flex items-center gap-5">
+      <svg viewBox="0 0 64 64" class="size-20 shrink-0 -rotate-90" aria-hidden="true">
+        <circle cx="32" cy="32" r="26" fill="none" stroke="#e2e8f0" stroke-width="8" />
+        <circle cx="32" cy="32" r="26" fill="none" stroke="#14b8a6" stroke-width="8" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="45" />
+      </svg>
+      <div>
+        <p class="text-sm text-ink-600">Overall</p>
+        <p class="text-2xl font-extrabold text-ink-900">Good</p>
+        <p class="text-sm text-ink-600">2 fixes, 1 improvement</p>
+      </div>
+    </div>
+    <ul class="mt-6 divide-y divide-slate-100 text-sm">
+      {rows.map((r) => (
+        <li class="flex items-center gap-3 py-3">
+          <span class:list={[
+            'grid size-6 shrink-0 place-items-center rounded-full',
+            r.state === 'ok' && 'bg-brand-50 text-brand-700',
+            r.state === 'fix' && 'bg-amber-50 text-amber-700',
+            r.state === 'plan' && 'bg-mist text-ink-600',
+          ]}>
+            <Icon name={r.state === 'ok' ? 'check' : r.state === 'fix' ? 'alert' : 'arrow'} class="size-3.5" />
+          </span>
+          <span class="flex-1 text-ink-800">{r.label}</span>
+          <span class="whitespace-nowrap text-xs font-semibold text-ink-600">{r.note}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-ink-900 px-5 py-4 text-white">
+      <span class="text-sm">Next step</span>
+      <span class="text-sm font-semibold text-brand-200">30-minute review call</span>
+    </div>
+  </div>
+</div>
