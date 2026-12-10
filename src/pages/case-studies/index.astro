@@ -3,21 +3,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import GuessNote from '../../components/GuessNote.astro';
+import CaseStudyCard from '../../components/CaseStudyCard.astro';
+import Testimonial from '../../components/Testimonial.astro';
 import { caseStudies } from '../../data/caseStudies';
 ---
 <BaseLayout title="Case studies" description="Examples of how ZaksonTech has helped clients with cloud, security and automation.">
-  <PageHeader eyebrow="Case studies" title="Results, not just recommendations" intro="A selection of projects showing how we approach real problems.">
+  <PageHeader eyebrow="Case studies" title="Results, not just recommendations" intro="A selection of projects showing how we approach real problems, and what changed for the client.">
     <GuessNote label="Fictional examples: replace with real client work" />
   </PageHeader>
   <section class="mx-auto grid max-w-6xl gap-6 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3">
-    {caseStudies.map((c) => (
-      <a href={`/case-studies/${c.slug}`} class="flex flex-col rounded-xl border border-slate-200 p-6 transition hover:border-brand-500 hover:shadow-md">
-        <p class="text-xs font-semibold uppercase tracking-wider text-brand-700">{c.industry}</p>
-        <h2 class="mt-2 text-lg font-semibold">{c.title}</h2>
-        <p class="mt-2 flex-1 text-sm text-ink-600">{c.summary}</p>
-        <p class="mt-4 text-sm font-semibold text-brand-700">Read case study →</p>
-      </a>
-    ))}
+    {caseStudies.map((c) => <CaseStudyCard c={c} />)}
   </section>
-  <CtaBand />
+  <section class="px-4 pt-24 sm:px-6">
+    <Testimonial />
+  </section>
+  <CtaBand heading="Want results like these?" />
 </BaseLayout>

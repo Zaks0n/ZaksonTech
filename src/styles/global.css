@@ -1,16 +1,27 @@
+@import "@fontsource-variable/manrope";
 @import "tailwindcss";
 
 /* GUESS: placeholder brand palette (navy + teal). Replace with real brand colours. */
 @theme {
   --color-brand-50: #effcfa;
-  --color-brand-100: #c8f5ee;
+  --color-brand-100: #ccf5ee;
+  --color-brand-200: #99ebdd;
   --color-brand-500: #14b8a6;
   --color-brand-600: #0d9488;
   --color-brand-700: #0f766e;
   --color-ink-900: #0b1a33;
   --color-ink-800: #13284d;
+  --color-ink-700: #24395e;
   --color-ink-600: #3b4a66;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-mist: #f4f7fb;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+summary::-webkit-details-marker { display: none; }

@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import type { caseStudies } from '../data/caseStudies';
+interface Props { c: (typeof caseStudies)[number] }
+const { c } = Astro.props;
+---
+<a href={`/case-studies/${c.slug}`} class="group flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white transition hover:border-brand-500 hover:shadow-lg">
+  <div class="bg-ink-900 px-6 py-7">
+    <p class="text-4xl font-extrabold tracking-tight text-brand-500">{c.highlight.value}</p>
+    <p class="mt-1 text-sm text-slate-300">{c.highlight.label}</p>
+  </div>
+  <div class="flex flex-1 flex-col p-6">
+    <p class="text-sm font-semibold text-brand-700">{c.industry}</p>
+    <h3 class="mt-2 text-lg font-bold leading-snug text-ink-900">{c.title}</h3>
+    <p class="mt-2 flex-1 text-sm text-ink-600">{c.summary}</p>
+    <p class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-700">
+      Read the case study <Icon name="arrow" class="size-4 transition motion-safe:group-hover:translate-x-1" />
+    </p>
+  </div>
+</a>

@@ -1,0 +1,18 @@
+---
+import { steps } from '../data/content';
+interface Props { class?: string }
+const { class: className = '' } = Astro.props;
+---
+<ol class:list={[
+  'relative grid gap-10 md:grid-cols-4 md:gap-8',
+  "md:before:absolute md:before:inset-x-5 md:before:top-5 md:before:h-px md:before:bg-slate-200 md:before:content-['']",
+  className,
+]}>
+  {steps.map((s, i) => (
+    <li class="relative">
+      <span class="relative grid size-10 place-items-center rounded-full bg-brand-600 font-bold text-white ring-8 ring-white">{i + 1}</span>
+      <h3 class="mt-5 text-lg font-bold text-ink-900">{s.title}</h3>
+      <p class="mt-2 text-ink-600">{s.text}</p>
+    </li>
+  ))}
+</ol>
