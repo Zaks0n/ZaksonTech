@@ -13,6 +13,7 @@ npm install
 npm run dev      # http://localhost:4321
 npm run build    # outputs to dist/
 npm run preview  # serve the production build
+npm run check    # type-check .astro and .ts files
 ```
 
 ## Structure
