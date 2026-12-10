@@ -1,0 +1,16 @@
+---
+// Cloudflare Web Analytics: free, cookie-less, no consent banner needed.
+// Renders nothing until PUBLIC_CF_ANALYTICS_TOKEN is set, and only in production builds.
+import { CF_ANALYTICS_TOKEN } from '../data/integrations';
+
+const enabled = import.meta.env.PROD && CF_ANALYTICS_TOKEN;
+const beaconConfig = JSON.stringify({ token: CF_ANALYTICS_TOKEN });
+---
+{enabled && (
+  <script
+    is:inline
+    defer
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon={beaconConfig}
+  ></script>
+)}

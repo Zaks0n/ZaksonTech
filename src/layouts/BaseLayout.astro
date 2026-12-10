@@ -2,13 +2,19 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Seo from '../components/Seo.astro';
+import Analytics from '../components/Analytics.astro';
 import { site } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
+  /** Social share image, relative to /public. Defaults to /og-image.png. */
+  image?: string;
+  /** Keep this page out of search results (e.g. thank-you and 404 pages). */
+  noindex?: boolean;
 }
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, image, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -22,6 +28,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <Seo title={fullTitle} description={description} canonical={canonical} image={image} noindex={noindex} />
+    <Analytics />
     <!-- Extra metadata, structured data and analytics go here via <Fragment slot="head"> -->
     <slot name="head" />
   </head>
