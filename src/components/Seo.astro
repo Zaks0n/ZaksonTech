@@ -1,0 +1,70 @@
+---
+// Social sharing (Open Graph / Twitter) tags and structured data for search engines.
+// Rendered by BaseLayout on every page; title, description and canonical are set there.
+import { site } from '../data/site';
+import { services } from '../data/services';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: URL;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const { title, description, canonical, image = '/og-image.png', type = 'website', noindex = false } = Astro.props;
+const imageUrl = new URL(image, Astro.site ?? Astro.url).href;
+const origin = new URL('/', Astro.site ?? Astro.url).href;
+const isHome = Astro.url.pathname === '/';
+
+// Organisation details shown to search engines. Contact values come from site.ts.
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${origin}#organization`,
+  name: site.name,
+  description: site.description,
+  url: origin,
+  logo: new URL('/favicon.svg', origin).href,
+  image: imageUrl,
+  email: site.email,
+  telephone: site.phone,
+  areaServed: 'Worldwide', // GUESS
+  knowsAbout: services.map((s) => s.title),
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    email: site.email,
+    url: new URL('/contact', origin).href,
+  },
+};
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  url: origin,
+  publisher: { '@id': `${origin}#organization` },
+};
+---
+{noindex && <meta name="robots" content="noindex, follow" />}
+<meta name="theme-color" content="#0b1a33" />
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical.href} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${site.name}: ${site.tagline}`} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+{isHome && <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />}
+<script type="application/ld+json" set:html={JSON.stringify(organization)} />
