@@ -1,33 +1,43 @@
 ---
+import Logo from './Logo.astro';
 import { site } from '../data/site';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
-<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
-  <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6" aria-label="Main">
-    <a href="/" class="text-xl font-bold tracking-tight text-ink-900">
-      Zakson<span class="text-brand-600">Tech</span>
-    </a>
-    <details class="relative sm:hidden">
-      <summary class="cursor-pointer list-none rounded-md border border-slate-300 px-3 py-1.5 text-sm">Menu</summary>
-      <ul class="absolute right-0 mt-2 w-48 rounded-lg border border-slate-200 bg-white p-2 shadow-lg">
-        {site.nav.map((item) => (
-          <li><a href={item.href} class="block rounded px-3 py-2 text-sm hover:bg-slate-100">{item.label}</a></li>
-        ))}
-      </ul>
-    </details>
-    <ul class="hidden items-center gap-6 sm:flex">
+<div class="bg-ink-900 text-sm text-slate-200">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
+    <p>
+      {site.offer}{' '}
+      <a href="/contact" class="whitespace-nowrap font-semibold text-brand-200 underline-offset-4 hover:underline">Book yours →</a>
+    </p>
+    <a href={`mailto:${site.email}`} class="hidden shrink-0 hover:text-white md:block">{site.email}</a>
+  </div>
+</div>
+<header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-4 sm:px-6" aria-label="Main">
+    <a href="/" aria-label={`${site.name} home`}><Logo /></a>
+    <ul class="hidden items-center gap-7 md:flex">
       {site.nav.map((item) => (
         <li>
           <a
             href={item.href}
-            class:list={['text-sm font-medium hover:text-brand-600', path.startsWith(item.href) ? 'text-brand-600' : 'text-ink-600']}
-            aria-current={path.startsWith(item.href) ? 'page' : undefined}
+            class:list={['text-sm font-semibold transition hover:text-brand-700', isActive(item.href) ? 'text-brand-700' : 'text-ink-700']}
+            aria-current={isActive(item.href) ? 'page' : undefined}
           >{item.label}</a>
         </li>
       ))}
       <li>
-        <a href="/contact" class="rounded-md bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700">Book a consultation</a>
+        <a href="/contact" class="rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700">Book a consultation</a>
       </li>
     </ul>
+    <details class="relative md:hidden">
+      <summary class="flex min-h-11 cursor-pointer list-none items-center rounded-full border border-slate-300 px-4 text-sm font-semibold text-ink-900">Menu</summary>
+      <ul class="absolute right-0 mt-2 w-60 space-y-1 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
+        {site.nav.map((item) => (
+          <li><a href={item.href} class="block rounded-xl px-4 py-3 text-sm font-semibold text-ink-800 hover:bg-mist">{item.label}</a></li>
+        ))}
+        <li><a href="/contact" class="mt-1 block rounded-xl bg-brand-600 px-4 py-3 text-center text-sm font-semibold text-white">Book a consultation</a></li>
+      </ul>
+    </details>
   </nav>
 </header>
