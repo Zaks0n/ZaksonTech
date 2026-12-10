@@ -1,0 +1,6 @@
+# Lets all search engines read the whole site.
+User-agent: *
+Allow: /
+
+# PLACEHOLDER: change zaksontech.com to your real domain
+Sitemap: https://zaksontech.com/sitemap.xml

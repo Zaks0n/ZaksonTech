@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | ZaksonTech</title>
+  <meta name="description" content="Book a free consultation with ZaksonTech.">
+  <link rel="canonical" href="https://zaksontech.com/contact.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0b1a33">
+
+  <!-- How the page looks when shared on social media and in chat apps -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ZaksonTech">
+  <meta property="og:title" content="Contact | ZaksonTech">
+  <meta property="og:description" content="Book a free consultation with ZaksonTech.">
+  <meta property="og:url" content="https://zaksontech.com/contact.html">
+  <meta property="og:image" content="https://zaksontech.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ======================================================================
+       HEADER: the same on every page. If you change it, change it on every page.
+       ====================================================================== -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <p>New clients get a free 30-minute IT health check. <a class="topbar__link" href="contact.html">Book yours →</a></p>
+      <a class="topbar__email" href="mailto:hello@zaksontech.com">hello@zaksontech.com</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="logo" href="index.html" aria-label="ZaksonTech home">
+        <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 10h14L9 22h14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>Zakson<span class="logo__accent">Tech</span></span>
+      </a>
+
+      <ul class="nav__links">
+        <li><a class="nav__link" href="services.html">Services</a></li>
+        <li><a class="nav__link" href="case-studies.html">Case studies</a></li>
+        <li><a class="nav__link" href="about.html">About</a></li>
+        <li><a class="nav__link" href="contact.html" aria-current="page">Contact</a></li>
+        <li><a class="btn btn--primary btn--small" href="contact.html">Book a consultation</a></li>
+      </ul>
+
+      <!-- Phones: the "Menu" button opens this list (see js/main.js) -->
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <a class="mobile-menu__link" href="services.html">Services</a>
+        <a class="mobile-menu__link" href="case-studies.html">Case studies</a>
+        <a class="mobile-menu__link" href="about.html">About</a>
+        <a class="mobile-menu__link" href="contact.html" aria-current="page">Contact</a>
+        <a class="btn btn--primary" href="contact.html">Book a consultation</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+      <div class="container page-header__inner">
+        <p class="label">Contact</p>
+        <h1>Book a free consultation</h1>
+        <p class="lead">Tell us a little about your business and what you need. We usually reply within one working day.</p>
+        <p class="guess">Contact details are placeholders</p>
+      </div>
+    </section>
+
+    <section class="container contact">
+      <div>
+        <h2 class="heading-sm">Send us your project details</h2>
+        <p class="contact__intro">Fill in the form and we'll come back with next steps and a time to talk.</p>
+
+        <!-- The form is sent through Web3Forms (https://web3forms.com) by js/contact.js -->
+        <form class="form" id="consultation-form" action="https://api.web3forms.com/submit" method="POST">
+          <!-- PLACEHOLDER: paste your Web3Forms access key between the quotes to switch the form on -->
+          <input type="hidden" name="access_key" value="">
+          <!-- Email subject and sender name for the requests you receive -->
+          <input type="hidden" name="subject" value="New consultation request – ZaksonTech">
+          <input type="hidden" name="from_name" value="ZaksonTech website">
+          <!-- Where people land if their browser has JavaScript turned off -->
+          <input type="hidden" name="redirect" value="https://zaksontech.com/thanks.html">
+          <!-- Spam trap: real visitors never see or tick this box -->
+          <input class="honeypot" type="checkbox" name="botcheck" tabindex="-1">
+
+          <div class="form__grid">
+            <div class="field">
+              <label for="name">Full name <span aria-hidden="true">*</span></label>
+              <input id="name" name="name" type="text" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="email">Work email <span aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" required autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="company">Company</label>
+              <input id="company" name="company" type="text" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="topic">What do you need help with? <span aria-hidden="true">*</span></label>
+              <select id="topic" name="topic" required>
+                <option value="" disabled selected>Choose one</option>
+                <option value="IT strategy &amp; advisory">IT strategy &amp; advisory</option>
+                <option value="Cloud &amp; infrastructure">Cloud &amp; infrastructure</option>
+                <option value="Cybersecurity">Cybersecurity</option>
+                <option value="Managed IT support">Managed IT support</option>
+                <option value="Software &amp; automation">Software &amp; automation</option>
+                <option value="Data &amp; reporting">Data &amp; reporting</option>
+                <option value="Something else">Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="budget">Estimated budget</label>
+              <!-- PLACEHOLDER: budget ranges and currency -->
+              <select id="budget" name="budget">
+                <option value="Not sure yet">Not sure yet</option>
+                <option value="Under $5k">Under $5k</option>
+                <option value="$5k–$20k">$5k–$20k</option>
+                <option value="$20k–$50k">$20k–$50k</option>
+                <option value="$50k+">$50k+</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field field--full">
+            <label for="message">Tell us about your project <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="5" required minlength="10" placeholder="Your goals, current setup, timeline…"></textarea>
+          </div>
+
+          <label class="consent">
+            <input name="consent" type="checkbox" value="yes" required>
+            <span>I agree that ZaksonTech may contact me about this request. <span aria-hidden="true">*</span></span>
+          </label>
+
+          <div class="form__actions">
+            <button class="btn btn--primary" type="submit">Request a consultation</button>
+            <p class="form__note">We reply within one working day.</p>
+          </div>
+
+          <!-- Success or error message (filled in by js/contact.js) -->
+          <p class="form__status" id="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+
+        <!-- Shown instead of the form until the access key above is filled in -->
+        <div class="form-fallback" id="form-fallback" hidden>
+          <p class="form-fallback__title">Online form coming soon</p>
+          <p class="form-fallback__text">In the meantime, email us at <a href="mailto:hello@zaksontech.com?subject=Consultation%20request">hello@zaksontech.com</a> and we'll get back to you within one working day.</p>
+        </div>
+      </div>
+
+      <aside class="contact-aside">
+        <!-- Appears when a Cal.com link is set in js/config.js -->
+        <div class="booking" data-booking hidden>
+          <h2 class="booking__title">Prefer to talk now?</h2>
+          <p class="booking__text">Pick a time that suits you for a free 30-minute call.</p>
+          <a class="btn btn--outline" href="contact.html" data-booking-link target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg> Book a call <span class="visually-hidden">(opens in a new tab)</span></a>
+        </div>
+        <!-- PLACEHOLDER: your real email, phone number and location -->
+        <div>
+          <h2 class="contact-aside__label">Email</h2>
+          <p class="contact-aside__value"><a href="mailto:hello@zaksontech.com">hello@zaksontech.com</a></p>
+        </div>
+        <div>
+          <h2 class="contact-aside__label">Phone</h2>
+          <p class="contact-aside__value">+00 000 000 0000</p>
+        </div>
+        <div>
+          <h2 class="contact-aside__label">Location</h2>
+          <p class="contact-aside__value">Remote-first</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER: the same on every page. If you change it, change it on every page.
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div>
+        <a class="logo" href="index.html" aria-label="ZaksonTech home">
+          <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 10h14L9 22h14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span>Zakson<span class="logo__accent">Tech</span></span>
+        </a>
+        <p class="footer__tagline">Practical IT consulting for growing businesses</p>
+        <a class="btn btn--accent btn--small" href="contact.html">Book a free consultation</a>
+      </div>
+
+      <nav aria-label="Footer">
+        <p class="footer__title">Company</p>
+        <ul class="footer__list">
+          <li><a href="services.html">Services</a></li>
+          <li><a href="case-studies.html">Case studies</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <p class="footer__title">Services</p>
+        <ul class="footer__list">
+          <li><a href="services.html#it-strategy">IT strategy &amp; advisory</a></li>
+          <li><a href="services.html#cloud">Cloud &amp; infrastructure</a></li>
+          <li><a href="services.html#cybersecurity">Cybersecurity</a></li>
+          <li><a href="services.html#managed-it">Managed IT support</a></li>
+          <li><a href="services.html#software">Software &amp; automation</a></li>
+          <li><a href="services.html#data">Data &amp; reporting</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer__title">Get in touch</p>
+        <!-- PLACEHOLDER: your real email, phone number and location -->
+        <ul class="footer__list">
+          <li><a href="mailto:hello@zaksontech.com">hello@zaksontech.com</a></li>
+          <li>+00 000 000 0000</li>
+          <li>Remote-first</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container">
+        <p class="footer__copyright">© <span data-year>2026</span> ZaksonTech. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
