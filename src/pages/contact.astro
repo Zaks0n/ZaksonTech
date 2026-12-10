@@ -2,7 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import GuessNote from '../components/GuessNote.astro';
+import ConsultationForm from '../components/ConsultationForm.astro';
+import BookCallButton from '../components/BookCallButton.astro';
 import { site } from '../data/site';
+import { CAL_BOOKING_URL } from '../data/integrations';
 ---
 <BaseLayout title="Contact" description="Book a free consultation with ZaksonTech.">
   <PageHeader eyebrow="Contact" title="Book a free consultation" intro="Tell us a little about your business and what you need. We usually reply within one working day.">
@@ -10,13 +13,20 @@ import { site } from '../data/site';
   </PageHeader>
   <section class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 md:grid-cols-3">
     <div class="md:col-span-2">
-      <!-- TODO: consultation booking form component goes here (built in a separate change). -->
-      <div class="rounded-xl border-2 border-dashed border-slate-300 p-10 text-center text-ink-600">
-        <p class="font-semibold">Consultation form coming soon.</p>
-        <p class="mt-2 text-sm">In the meantime, email us at <a class="text-brand-700 underline" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <h2 class="text-2xl font-bold text-ink-900">Send us your project details</h2>
+      <p class="mt-2 text-ink-600">Fill in the form and we'll come back with next steps and a time to talk.</p>
+      <div class="mt-8">
+        <ConsultationForm />
       </div>
     </div>
     <aside class="space-y-6">
+      {CAL_BOOKING_URL && (
+        <div class="rounded-xl bg-brand-50 p-6">
+          <h2 class="text-lg font-semibold text-ink-900">Prefer to talk now?</h2>
+          <p class="mt-1 text-sm text-ink-600">Pick a time that suits you for a free 30-minute call.</p>
+          <BookCallButton label="Book a call" class="mt-4 w-full" />
+        </div>
+      )}
       <div>
         <h2 class="text-sm font-semibold uppercase tracking-wider text-brand-700">Email</h2>
         <a href={`mailto:${site.email}`} class="mt-1 block hover:underline">{site.email}</a>
