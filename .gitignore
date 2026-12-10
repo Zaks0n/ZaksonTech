@@ -1,8 +1,9 @@
-node_modules/
-dist/
-.astro/
-.env
-.env.*
+# Files your computer or editor creates that don't belong in the repository
 .DS_Store
-.vercel/
+Thumbs.db
+.vscode/
+.idea/
+
+# Folders some hosts create when you use their command-line tools
 .netlify/
+.vercel/

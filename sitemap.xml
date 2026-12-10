@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The list of pages search engines should find. Add a line for every new page. -->
+<!-- PLACEHOLDER: change zaksontech.com to your real domain -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://zaksontech.com/</loc></url>
+  <url><loc>https://zaksontech.com/services.html</loc></url>
+  <url><loc>https://zaksontech.com/case-studies.html</loc></url>
+  <url><loc>https://zaksontech.com/case-study-retail.html</loc></url>
+  <url><loc>https://zaksontech.com/case-study-clinic.html</loc></url>
+  <url><loc>https://zaksontech.com/case-study-logistics.html</loc></url>
+  <url><loc>https://zaksontech.com/about.html</loc></url>
+  <url><loc>https://zaksontech.com/contact.html</loc></url>
+</urlset>

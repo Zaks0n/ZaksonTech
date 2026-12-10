@@ -1,6 +1,4 @@
+# Netlify settings. There is nothing to build: Netlify publishes the files
+# in this folder exactly as they are.
 [build]
-  command = "npm run build"
-  publish = "dist"
-
-[build.environment]
-  NODE_VERSION = "22"
+  publish = "."
