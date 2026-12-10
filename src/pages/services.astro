@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+import GuessNote from '../components/GuessNote.astro';
+import { services } from '../data/services';
+
+const steps = [
+  { n: '01', title: 'Discover', text: 'A free call to understand your goals, pain points and current setup.' },
+  { n: '02', title: 'Plan', text: 'A clear proposal with scope, timeline and fixed pricing.' },
+  { n: '03', title: 'Deliver', text: 'We do the work, keep you updated, and document everything.' },
+  { n: '04', title: 'Support', text: 'Ongoing support and reviews so your systems keep improving.' },
+];
+---
+<BaseLayout title="Services" description="IT strategy, cloud, cybersecurity, managed IT, software and data services from ZaksonTech.">
+  <PageHeader eyebrow="Services" title="IT services built around your business" intro="Pick a single project or a long-term partnership. Every engagement starts with understanding what you actually need.">
+    <GuessNote label="Service list is a guess: to be confirmed" />
+  </PageHeader>
+
+  <section class="mx-auto max-w-6xl space-y-6 px-4 sm:px-6">
+    {services.map((s) => (
+      <article id={s.slug} class="scroll-mt-24 grid gap-6 rounded-xl border border-slate-200 p-8 md:grid-cols-3">
+        <div class="md:col-span-2">
+          <h2 class="text-2xl font-semibold">{s.title}</h2>
+          <p class="mt-2 text-ink-600">{s.summary}</p>
+        </div>
+        <ul class="space-y-2 text-sm">
+          {s.points.map((p) => <li class="flex gap-2"><span class="text-brand-600">✓</span>{p}</li>)}
+        </ul>
+      </article>
+    ))}
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6">
+    <h2 class="text-3xl font-bold tracking-tight">How we work</h2>
+    <ol class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {steps.map((s) => (
+        <li>
+          <p class="text-3xl font-bold text-brand-500">{s.n}</p>
+          <h3 class="mt-2 text-lg font-semibold">{s.title}</h3>
+          <p class="mt-1 text-ink-600">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <CtaBand heading="Have a project in mind?" />
+</BaseLayout>
