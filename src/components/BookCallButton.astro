@@ -1,0 +1,26 @@
+---
+import { CAL_BOOKING_URL } from '../data/integrations';
+
+interface Props {
+  label?: string;
+  class?: string;
+}
+
+const { label = 'Book a free consultation call', class: className = '' } = Astro.props;
+---
+{CAL_BOOKING_URL && (
+  <a
+    href={CAL_BOOKING_URL}
+    target="_blank"
+    rel="noopener"
+    data-analytics="book-call"
+    class:list={[
+      'inline-flex items-center justify-center gap-2 rounded-lg border-2 border-ink-800 bg-white px-5 py-3 font-semibold text-ink-900 transition hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600',
+      className,
+    ]}
+  >
+    <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    {label}
+    <span class="sr-only">(opens in a new tab)</span>
+  </a>
+)}
